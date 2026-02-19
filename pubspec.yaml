@@ -1,0 +1,64 @@
+name: startrack_app
+description: MUST StarTrack - Offline-First Student Opportunity Matching Platform
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  
+  # UI
+  cupertino_icons: 1.0.6
+  google_fonts: 6.1.0
+  flutter_svg: 2.0.9
+  
+  # Firebase
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.1
+  firebase_messaging: ^15.1.5
+  firebase_analytics: ^11.3.3
+  firebase_remote_config: ^5.1.3
+  
+  # Offline-first & Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.2
+  
+  # Networking
+  connectivity_plus: ^6.0.5
+  http: ^1.2.0
+  
+  # State Management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  
+  # Dependency Injection
+  get_it: ^7.6.7
+  injectable: ^2.4.1
+  
+  # Utils
+  uuid: ^4.3.3
+  intl: ^0.19.0
+  rxdart: ^0.28.0
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.8
+  injectable_generator: ^2.4.2
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
