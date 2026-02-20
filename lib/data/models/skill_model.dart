@@ -1,15 +1,27 @@
 import 'package:hive/hive.dart';
 import '../../domain/entities/skill.dart';
 
+part 'skill_model.g.dart';
+
+@HiveType(typeId: 2)
 class SkillModel extends HiveObject {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String userId;
+  @HiveField(2)
   final String name;
+  @HiveField(3)
   final String category;
+  @HiveField(4)
   final int proficiencyLevel;
+  @HiveField(5)
   final String? description;
+  @HiveField(6)
   final List<String> endorsements;
+  @HiveField(7)
   final DateTime createdAt;
+  @HiveField(8)
   final DateTime updatedAt;
 
   SkillModel({

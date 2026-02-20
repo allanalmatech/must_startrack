@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../core/theme/app_theme.dart';
-import '../bloc/auth/auth_bloc.dart';
-import 'home/home_screen.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../bloc/auth/auth_bloc.dart';
+import '../home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -52,7 +52,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 60),
-                    Icon(Icons.school, size: 80, color: AppTheme.primaryColor),
+                    const Icon(Icons.school,
+                        size: 80, color: AppTheme.primaryColor),
                     const SizedBox(height: 16),
                     Text(
                       'MUST StarTrack',
@@ -122,11 +123,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           : () {
                               if (_formKey.currentState!.validate()) {
                                 context.read<AuthBloc>().add(
-                                  AuthSignInRequested(
-                                    email: _emailController.text,
-                                    password: _passwordController.text,
-                                  ),
-                                );
+                                      AuthSignInRequested(
+                                        email: _emailController.text,
+                                        password: _passwordController.text,
+                                      ),
+                                    );
                               }
                             },
                       child: state is AuthLoading
@@ -221,7 +222,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     DropdownButtonFormField<String>(
-                      value: _selectedRole,
+                      initialValue: _selectedRole,
                       decoration: const InputDecoration(
                         labelText: 'I am a',
                         prefixIcon: Icon(Icons.person_outlined),
@@ -310,12 +311,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           : () {
                               if (_formKey.currentState!.validate()) {
                                 context.read<AuthBloc>().add(
-                                  AuthSignUpRequested(
-                                    email: _emailController.text,
-                                    password: _passwordController.text,
-                                    role: _selectedRole,
-                                  ),
-                                );
+                                      AuthSignUpRequested(
+                                        email: _emailController.text,
+                                        password: _passwordController.text,
+                                        role: _selectedRole,
+                                      ),
+                                    );
                               }
                             },
                       child: state is AuthLoading

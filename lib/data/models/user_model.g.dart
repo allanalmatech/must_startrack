@@ -1,5 +1,10 @@
-import 'package:hive/hive.dart';
-import '../../domain/entities/user.dart';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'user_model.dart';
+
+// **************************************************************************
+// TypeAdapterGenerator
+// **************************************************************************
 
 class UserModelAdapter extends TypeAdapter<UserModel> {
   @override

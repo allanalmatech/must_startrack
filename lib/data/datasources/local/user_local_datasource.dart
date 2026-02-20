@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
-import '../../core/constants/app_constants.dart';
-import '../models/user_model.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../models/user_model.dart';
 
 abstract class UserLocalDataSource {
   Future<UserModel?> getCachedUser();

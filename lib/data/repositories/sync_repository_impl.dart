@@ -1,7 +1,7 @@
 import '../../core/network/network_info.dart';
 import '../../domain/entities/sync_queue_item.dart';
 import '../../domain/repositories/sync_repository.dart';
-import '../../data/datasources/local_remote/sync_service.dart';
+import '../datasources/local_remote/sync_service.dart';
 
 class SyncRepositoryImpl implements SyncRepository {
   final SyncService syncService;

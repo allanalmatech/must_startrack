@@ -1,25 +1,47 @@
 import 'package:hive/hive.dart';
 import '../../domain/entities/opportunity.dart';
 
+part 'opportunity_model.g.dart';
+
+@HiveType(typeId: 3)
 class OpportunityModel extends HiveObject {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String title;
+  @HiveField(2)
   final String description;
+  @HiveField(3)
   final String employerId;
+  @HiveField(4)
   final String? employerName;
+  @HiveField(5)
   final String type;
+  @HiveField(6)
   final List<String> requiredSkills;
+  @HiveField(7)
   final String? location;
+  @HiveField(8)
   final bool isRemote;
+  @HiveField(9)
   final double? salary;
+  @HiveField(10)
   final String? salaryType;
+  @HiveField(11)
   final DateTime? deadline;
+  @HiveField(12)
   final int? spotsAvailable;
+  @HiveField(13)
   final int spotsFilled;
+  @HiveField(14)
   final String status;
+  @HiveField(15)
   final List<String> tags;
+  @HiveField(16)
   final String? applicationUrl;
+  @HiveField(17)
   final DateTime createdAt;
+  @HiveField(18)
   final DateTime updatedAt;
 
   OpportunityModel({

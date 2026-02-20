@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_theme.dart';
+import '../../../core/theme/app_theme.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -15,10 +15,10 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            CircleAvatar(
+            const CircleAvatar(
               radius: 50,
               backgroundColor: AppTheme.primaryColor,
-              child: const Icon(Icons.person, size: 50, color: Colors.white),
+              child: Icon(Icons.person, size: 50, color: Colors.white),
             ),
             const SizedBox(height: 16),
             Text('John Doe', style: Theme.of(context).textTheme.headlineMedium),
@@ -37,14 +37,14 @@ class ProfileScreen extends StatelessWidget {
             _buildSection(
               context,
               title: 'Skills',
-              child: Wrap(
+              child: const Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  Chip(label: const Text('Flutter')),
-                  Chip(label: const Text('Dart')),
-                  Chip(label: const Text('Python')),
-                  Chip(label: const Text('Machine Learning')),
+                  Chip(label: Text('Flutter')),
+                  Chip(label: Text('Dart')),
+                  Chip(label: Text('Python')),
+                  Chip(label: Text('Machine Learning')),
                 ],
               ),
             ),

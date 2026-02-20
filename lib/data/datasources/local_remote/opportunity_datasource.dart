@@ -2,9 +2,9 @@ import 'package:hive/hive.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import '../../core/constants/app_constants.dart';
-import '../models/opportunity_model.dart';
-import '../models/application_model.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../models/opportunity_model.dart';
+import '../../models/application_model.dart';
 
 abstract class OpportunityLocalDataSource {
   Future<List<OpportunityModel>> getCachedOpportunities();
@@ -49,6 +49,12 @@ abstract class OpportunityRemoteDataSource {
   Future<void> deleteOpportunity(String id);
   Future<List<OpportunityModel>> searchOpportunities(String query);
   Future<List<OpportunityModel>> getMatchedOpportunities(String userId);
+  Future<List<ApplicationModel>> getApplications(String userId,
+      {String? status});
+  Future<ApplicationModel> getApplication(String id);
+  Future<ApplicationModel> createApplication(ApplicationModel application);
+  Future<ApplicationModel> updateApplication(ApplicationModel application);
+  Future<void> deleteApplication(String id);
 }
 
 class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
@@ -129,9 +135,8 @@ class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
 
   @override
   Future<List<OpportunityModel>> searchOpportunities(String query) async {
-    final querySnapshot = await _opportunitiesCollection
-        .where('status', isEqualTo: 'open')
-        .get();
+    final querySnapshot =
+        await _opportunitiesCollection.where('status', isEqualTo: 'open').get();
     final allOpps = querySnapshot.docs
         .map(
           (doc) =>
@@ -197,6 +202,7 @@ class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
     return matches.map((m) => m.group(1)!).toList();
   }
 
+  @override
   Future<List<ApplicationModel>> getApplications(
     String userId, {
     String? status,
@@ -214,11 +220,13 @@ class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
         .toList();
   }
 
+  @override
   Future<ApplicationModel> getApplication(String id) async {
     final doc = await _applicationsCollection.doc(id).get();
     return ApplicationModel.fromJson(doc.data() as Map<String, dynamic>);
   }
 
+  @override
   Future<ApplicationModel> createApplication(
     ApplicationModel application,
   ) async {
@@ -226,6 +234,7 @@ class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
     return application;
   }
 
+  @override
   Future<ApplicationModel> updateApplication(
     ApplicationModel application,
   ) async {
@@ -235,6 +244,7 @@ class OpportunityRemoteDataSourceImpl implements OpportunityRemoteDataSource {
     return application;
   }
 
+  @override
   Future<void> deleteApplication(String id) async {
     await _applicationsCollection.doc(id).delete();
   }

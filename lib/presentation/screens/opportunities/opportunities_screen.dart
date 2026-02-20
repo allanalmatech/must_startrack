@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_theme.dart';
+import '../../../core/theme/app_theme.dart';
 
 class OpportunitiesScreen extends StatefulWidget {
   const OpportunitiesScreen({super.key});
@@ -59,7 +59,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
           _selectedFilter = value;
         });
       },
-      selectedColor: AppTheme.primaryColor.withOpacity(0.2),
+      selectedColor: AppTheme.primaryColor.withValues(alpha: 0.2),
       checkmarkColor: AppTheme.primaryColor,
     );
   }
@@ -77,7 +77,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryColor.withOpacity(0.1),
+                    color: AppTheme.primaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(Icons.work, color: AppTheme.primaryColor),
@@ -101,21 +101,21 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
+            const Text(
               'Looking for a motivated intern to join our engineering team...',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 12),
-            Wrap(
+            const Wrap(
               spacing: 8,
               children: [
                 Chip(
-                  label: const Text('Remote'),
+                  label: Text('Remote'),
                   visualDensity: VisualDensity.compact,
                 ),
                 Chip(
-                  label: const Text('Paid'),
+                  label: Text('Paid'),
                   visualDensity: VisualDensity.compact,
                 ),
               ],

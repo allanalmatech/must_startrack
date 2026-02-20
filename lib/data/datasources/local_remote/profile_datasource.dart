@@ -1,8 +1,8 @@
 import 'package:hive/hive.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../core/constants/app_constants.dart';
-import '../models/student_profile_model.dart';
-import '../models/skill_model.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../models/student_profile_model.dart';
+import '../../models/skill_model.dart';
 
 abstract class ProfileLocalDataSource {
   Future<StudentProfileModel?> getCachedProfile(String userId);
@@ -136,9 +136,8 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
   @override
   Future<List<SkillModel>> getSkills(String userId) async {
-    final querySnapshot = await _skillsCollection
-        .where('userId', isEqualTo: userId)
-        .get();
+    final querySnapshot =
+        await _skillsCollection.where('userId', isEqualTo: userId).get();
     return querySnapshot.docs
         .map((doc) => SkillModel.fromJson(doc.data() as Map<String, dynamic>))
         .toList();

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:rxdart/rxdart.dart';
 import 'package:hive/hive.dart';
-import '../../core/network/network_info.dart';
-import '../../core/utils/utils.dart';
-import '../../domain/entities/sync_queue_item.dart';
-import '../models/sync_queue_item_model.dart';
+import '../../../core/network/network_info.dart';
+import '../../../core/utils/utils.dart';
+import '../../../domain/entities/sync_queue_item.dart';
+import '../../models/sync_queue_item_model.dart';
 
 class SyncService {
   final NetworkInfo _networkInfo;

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../core/constants/app_constants.dart';
-import '../models/user_model.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../models/user_model.dart';
 
 abstract class UserRemoteDataSource {
   Future<UserModel?> getUser(String userId);
@@ -44,10 +44,8 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
 
   @override
   Future<UserModel?> getUserByEmail(String email) async {
-    final querySnapshot = await _usersCollection
-        .where('email', isEqualTo: email)
-        .limit(1)
-        .get();
+    final querySnapshot =
+        await _usersCollection.where('email', isEqualTo: email).limit(1).get();
     if (querySnapshot.docs.isEmpty) return null;
     return UserModel.fromJson(
       querySnapshot.docs.first.data() as Map<String, dynamic>,

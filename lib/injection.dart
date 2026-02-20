@@ -12,7 +12,6 @@ import 'data/models/opportunity_model.dart';
 import 'data/models/application_model.dart';
 import 'data/models/sync_queue_item_model.dart';
 import 'data/datasources/local/user_local_datasource.dart';
-import 'data/datasources/remote/user_remote_datasource.dart';
 import 'data/datasources/local_remote/profile_datasource.dart';
 import 'data/datasources/local_remote/opportunity_datasource.dart';
 import 'data/datasources/local_remote/sync_service.dart';
@@ -34,20 +33,29 @@ final sl = GetIt.instance;
 Future<void> initializeDependencies() async {
   // External
   await Hive.initFlutter();
+
+  // Register Hive adapters
+  Hive.registerAdapter(UserModelAdapter());
+  Hive.registerAdapter(StudentProfileModelAdapter());
+  Hive.registerAdapter(SkillModelAdapter());
+  Hive.registerAdapter(OpportunityModelAdapter());
+  Hive.registerAdapter(ApplicationModelAdapter());
+  Hive.registerAdapter(SyncQueueItemModelAdapter());
+
   sl.registerLazySingleton(() => Connectivity());
   sl.registerLazySingleton(() => http.Client());
 
   // Core
   sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(sl()));
+  await FirebaseService.instance.initialize();
   sl.registerLazySingleton(() => FirebaseService.instance);
 
   // Hive Boxes
   final userBox = await Hive.openBox<UserModel>('users');
   final profileBox = await Hive.openBox<StudentProfileModel>('profiles');
   final skillsBox = await Hive.openBox<SkillModel>('skills');
-  final opportunitiesBox = await Hive.openBox<OpportunityModel>(
-    'opportunities',
-  );
+  final opportunitiesBox =
+      await Hive.openBox<OpportunityModel>('opportunities');
   final applicationsBox = await Hive.openBox<ApplicationModel>('applications');
   final syncBox = await Hive.openBox<SyncQueueItemModel>('sync_queue');
 
@@ -60,43 +68,27 @@ Future<void> initializeDependencies() async {
 
   // Data Sources - Local
   sl.registerLazySingleton<UserLocalDataSource>(
-    () => UserLocalDataSourceImpl(sl()),
+    () => UserLocalDataSourceImpl(sl<Box<UserModel>>()),
   );
 
   sl.registerLazySingleton<ProfileLocalDataSource>(
-    () => ProfileLocalDataSourceImpl(sl(), sl()),
+    () => ProfileLocalDataSourceImpl(
+        sl<Box<StudentProfileModel>>(), sl<Box<SkillModel>>()),
   );
 
   sl.registerLazySingleton<OpportunityLocalDataSource>(
-    () => OpportunityLocalDataSourceImpl(sl()),
-  );
-
-  // Data Sources - Remote
-  sl.registerLazySingleton<UserRemoteDataSource>(
-    () => UserRemoteDataSourceImpl(FirebaseService.instance.firestore),
-  );
-
-  sl.registerLazySingleton<ProfileRemoteDataSource>(
-    () => ProfileRemoteDataSourceImpl(FirebaseService.instance.firestore),
-  );
-
-  sl.registerLazySingleton<OpportunityRemoteDataSource>(
-    () => OpportunityRemoteDataSourceImpl(
-      FirebaseService.instance.firestore,
-      sl(),
-      null, // Gemini API key - should be from environment/config
-    ),
+    () => OpportunityLocalDataSourceImpl(sl<Box<OpportunityModel>>()),
   );
 
   // Services
   sl.registerLazySingleton<SyncService>(() => SyncService(sl(), sl()));
 
-  // Repositories
+  // Repositories - Use local data sources only (no Firebase)
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(
       localDataSource: sl(),
-      remoteDataSource: sl(),
-      firebaseAuth: FirebaseService.instance.auth,
+      remoteDataSource: null,
+      firebaseAuth: null,
       networkInfo: sl(),
     ),
   );
@@ -104,7 +96,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(
       localDataSource: sl(),
-      remoteDataSource: sl(),
+      remoteDataSource: null,
       networkInfo: sl(),
     ),
   );
@@ -112,7 +104,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton<OpportunityRepository>(
     () => OpportunityRepositoryImpl(
       localDataSource: sl(),
-      remoteDataSource: sl(),
+      remoteDataSource: null,
       networkInfo: sl(),
     ),
   );

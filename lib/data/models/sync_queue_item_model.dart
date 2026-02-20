@@ -1,14 +1,25 @@
 import 'package:hive/hive.dart';
 import '../../domain/entities/sync_queue_item.dart';
 
+part 'sync_queue_item_model.g.dart';
+
+@HiveType(typeId: 5)
 class SyncQueueItemModel extends HiveObject {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String entityType;
+  @HiveField(2)
   final String entityId;
+  @HiveField(3)
   final String operation;
+  @HiveField(4)
   final Map<String, dynamic> data;
+  @HiveField(5)
   final DateTime createdAt;
+  @HiveField(6)
   final int retryCount;
+  @HiveField(7)
   final String? lastError;
 
   SyncQueueItemModel({
@@ -78,4 +89,6 @@ class SyncQueueItemModel extends HiveObject {
       lastError: lastError,
     );
   }
+
+  bool get canRetry => retryCount < 3;
 }

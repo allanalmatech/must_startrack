@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'core/firebase_service.dart';
 import 'core/theme/app_theme.dart';
 import 'injection.dart';
 import 'presentation/bloc/auth/auth_bloc.dart';
@@ -10,6 +11,7 @@ import 'presentation/screens/auth/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await FirebaseService.instance.initialize();
   await initializeDependencies();
   runApp(const MyApp());
 }

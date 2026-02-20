@@ -1,26 +1,49 @@
 import 'package:hive/hive.dart';
 import '../../domain/entities/student_profile.dart';
 
+part 'student_profile_model.g.dart';
+
+@HiveType(typeId: 1)
 class StudentProfileModel extends HiveObject {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String userId;
+  @HiveField(2)
   final String firstName;
+  @HiveField(3)
   final String lastName;
+  @HiveField(4)
   final String? phoneNumber;
+  @HiveField(5)
   final String? bio;
+  @HiveField(6)
   final String? avatarUrl;
+  @HiveField(7)
   final String? major;
+  @HiveField(8)
   final String? year;
+  @HiveField(9)
   final double? gpa;
+  @HiveField(10)
   final String? location;
+  @HiveField(11)
   final List<String> interests;
+  @HiveField(12)
   final List<String> certifications;
+  @HiveField(13)
   final List<String> languages;
+  @HiveField(14)
   final String? linkedinUrl;
+  @HiveField(15)
   final String? githubUrl;
+  @HiveField(16)
   final String? portfolioUrl;
+  @HiveField(17)
   final bool isPublic;
+  @HiveField(18)
   final DateTime createdAt;
+  @HiveField(19)
   final DateTime updatedAt;
 
   StudentProfileModel({

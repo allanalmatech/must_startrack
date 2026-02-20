@@ -1,16 +1,29 @@
 import 'package:hive/hive.dart';
 import '../../domain/entities/application.dart';
 
+part 'application_model.g.dart';
+
+@HiveType(typeId: 4)
 class ApplicationModel extends HiveObject {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String opportunityId;
+  @HiveField(2)
   final String studentId;
+  @HiveField(3)
   final String status;
+  @HiveField(4)
   final String? coverLetter;
+  @HiveField(5)
   final List<String> resumeUrls;
+  @HiveField(6)
   final String? notes;
+  @HiveField(7)
   final int? matchScore;
+  @HiveField(8)
   final DateTime appliedAt;
+  @HiveField(9)
   final DateTime? reviewedAt;
 
   ApplicationModel({
